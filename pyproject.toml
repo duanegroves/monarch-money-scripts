@@ -1,0 +1,54 @@
+[project]
+name = "monarch-money-scripts"
+version = "0.1.0"
+description = "Scripts to generate Monarch Money compatible CSV files from various financial institutions"
+authors = [
+    { name = "Duane Groves" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Unlicense" }
+
+[project.urls]
+Homepage = "https://github.com/duanegroves/monarch-money-scripts"
+Repository = "https://github.com/duanegroves/monarch-money-scripts"
+Issues = "https://github.com/duanegroves/monarch-money-scripts/issues"
+
+[tool.uv.workspace]
+members = [
+    "packages/monarch-aptia465-invest-balance",
+    "packages/monarch-aptia465-invest-transaction",
+    "packages/monarch-common",
+    "packages/monarch-voya-balance",
+    "packages/monarch-voya-transaction",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
